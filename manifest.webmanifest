@@ -1,0 +1,16 @@
+{
+ "id":"./",
+ "name":"CPX-Assessment",
+ "short_name":"CPX",
+ "description":"心肺運動負荷試験の計算・評価レポート",
+ "lang":"ja",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#f4f7fb",
+ "theme_color":"#f4f7fb",
+ "icons":[
+  {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+ ]
+}
