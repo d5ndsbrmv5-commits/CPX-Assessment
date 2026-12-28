@@ -10,13 +10,13 @@ const NUMBERS={
  ramp:{label:"Ramp",min:.1,max:100},duration:{label:"負荷時間",min:.1,max:120},
  slope:{label:"VE/VCO₂ slope",min:.1,max:200},nadir:{label:"VE/VCO₂ minimum",min:.1,max:200},ratioAT:{label:"AT VE/VCO₂",min:.1,max:200},
  petRest:{label:"安静 PETCO₂",min:1,max:100},petAT:{label:"AT PETCO₂",min:1,max:100},petPeak:{label:"Peak PETCO₂",min:1,max:100},
- vePeak:{label:"Peak VE",min:.1,max:350},mvv:{label:"MVV",min:.1,max:350},oues:{label:"OUES",min:.1,max:20000},
+ vePeak:{label:"Peak VE",min:.1,max:350},oues:{label:"OUES",min:.1,max:20000},
  vo2wr:{label:"ΔVO₂/ΔWR",min:-30,max:50,signed:true},
  hrRest:{label:"安静 HR",min:10,max:300},hrAT:{label:"AT HR",min:10,max:300},hrPeak:{label:"Peak HR",min:10,max:300},hrRecovery:{label:"終了1分後 HR",min:10,max:300},
  sbpRest:{label:"安静 SBP",min:20,max:350},dbpRest:{label:"安静 DBP",min:10,max:250},
  sbpPeak:{label:"Peak SBP",min:20,max:350},dbpPeak:{label:"Peak DBP",min:10,max:250},
  spoRest:{label:"安静 SpO₂",min:0,max:100},spoAT:{label:"AT SpO₂",min:0,max:100},spoPeak:{label:"Peak SpO₂",min:0,max:100},spoMin:{label:"運動中最低 SpO₂",min:0,max:100},
- borgDyspnea:{label:"息切れ Borg CR10",min:0,max:10},borgLeg:{label:"下肢疲労 Borg CR10",min:0,max:10}
+ borgDyspnea:{label:"息切れ Borg RPE",min:6,max:20,int:true},borgLeg:{label:"下肢疲労 Borg RPE",min:6,max:20,int:true}
 };
 const OPTIONS={
  sex:{m:"男性",f:"女性"},modality:{cycle:"自転車エルゴメータ",treadmill:"トレッドミル",other:"その他"},
@@ -92,9 +92,7 @@ function calculate(raw){
  const hrPct=both(v.hrPeak,predHR,(x,y)=>100*x/y);
  const minSpO2=v.spoMin??null;
  const results=[
-  {key:"peak",group:"capacity",label:"Peak VO₂",value:peak.relative,unit:"mL/kg/min",digits:1,detail:valid(peak.absolute)?fmt(peak.absolute/1000,2)+" L/min":""},
   {key:"peakPct",group:"capacity",label:"% predicted Peak VO₂",value:pctPeak,unit:"%",digits:1,detail:valid(refPeak)?"基準 "+fmt(refPeak,1)+" mL/kg/min・"+refPeakSource:"年齢・性別・負荷様式または装置基準値が必要"},
-  {key:"at",group:"capacity",label:"AT VO₂",value:at.relative,unit:"mL/kg/min",digits:1,detail:opt.atStatus?OPTIONS.atStatus[opt.atStatus]:(valid(at.absolute)?fmt(at.absolute/1000,2)+" L/min":"")},
   {key:"atPct",group:"capacity",label:"% predicted AT",value:pctAT,unit:"%",digits:1,detail:valid(refAT)?"基準 "+fmt(refAT,1)+" mL/kg/min・"+refATSource:""},
   {key:"peakMets",group:"capacity",label:"Peak METs",value:valid(peak.relative)?peak.relative/3.5:null,unit:"METs",digits:1,detail:"VO₂/3.5"},
   {key:"atMets",group:"capacity",label:"AT METs",value:valid(at.relative)?at.relative/3.5:null,unit:"METs",digits:1,detail:"VO₂/3.5"},
@@ -102,7 +100,6 @@ function calculate(raw){
   {key:"rer",group:"capacity",label:"Peak RER",value:v.rer,unit:"",digits:2,detail:valid(v.rer)?v.rer>=1.10?"1.10以上":"1.10未満（負荷・終了理由を確認）":""},
   {key:"slope",group:"vent",label:"VE/VCO₂ slope",value:v.slope,unit:"",digits:1,detail:refs?"年齢・性別基準 "+fmt(refs.slope,1)+"（平均基準）":""},
   {key:"nadir",group:"vent",label:"VE/VCO₂ minimum",value:v.nadir,unit:"",digits:1,detail:refs?"年齢・性別基準 "+fmt(refs.nadir,1)+"（平均基準）":""},
-  {key:"br",group:"vent",label:"Breathing reserve",value:both(v.vePeak,v.mvv,(x,y)=>100*(1-x/y)),unit:"%",digits:1,detail:"1−Peak VE/MVV"},
   {key:"petDelta",group:"vent",label:"PETCO₂変化（AT−安静）",value:both(v.petAT,v.petRest,(x,y)=>x-y),unit:"mmHg",digits:1,detail:""},
   {key:"oPulse",group:"circulation",label:"Peak O₂ pulse",value:both(peak.absolute,v.hrPeak,(x,y)=>x/y),unit:"mL/beat",digits:1,detail:"同時相VO₂/HR"},
   {key:"atPulse",group:"circulation",label:"AT O₂ pulse",value:both(at.absolute,v.hrAT,(x,y)=>x/y),unit:"mL/beat",digits:1,detail:"同時相VO₂/HR"},
@@ -123,7 +120,6 @@ function calculate(raw){
  if(valid(pctPeak))add("運動耐容能","Peak VO₂：基準値比 "+fmt(pctPeak,1)+"%",(pctPeak<80?"基準値比80%未満。":"基準値比80%以上。")+" "+refPeakSource+"。基準値・努力度・体格・病態を踏まえ評価。",pctPeak<80?"caution":"neutral");
  if(valid(pctAT))add("運動耐容能","AT：基準値比 "+fmt(pctAT,1)+"%","AT測定値と基準値との比較。単一指標で運動制限の機序は決定しません。");
  if(valid(v.slope)&&refs)add("換気効率","VE/VCO₂ slope "+fmt(v.slope,1),"JCS/JACR年齢・性別基準値 "+fmt(refs.slope,1)+"。基準は平均的参照値であり、正常上限ではありません。");
- if(valid(R.br))add("換気予備能","Breathing reserve "+fmt(R.br,1)+"%",R.br<15?"15%未満：換気予備能低下の所見。呼吸力学・スパイロメトリ・測定条件と照合。":"15%以上。換気制限を完全には除外できません。",R.br<15?"caution":"neutral");
  if(valid(R.petDelta))add("換気効率","PETCO₂のATまでの変化 "+fmt(R.petDelta,1)+" mmHg",R.petDelta<0?"ATに向けて低下。換気血流不均衡、過換気、肺循環等を含め波形と合わせて評価。":"安静値・AT値・Peak値の推移を確認。肺循環疾患の有無はこの指標のみで診断できません。",R.petDelta<0?"caution":"neutral");
  if(opt.pulsePattern)add("循環応答","O₂ pulse："+OPTIONS.pulsePattern[opt.pulsePattern],opt.pulsePattern==="rising"?"経時的な上昇を記録。":"平坦化・低下は酸素運搬応答の異常を示唆し得ます。虚血・一回拍出量・動静脈酸素較差・波形等を総合評価。",opt.pulsePattern==="rising"?"neutral":"caution");
  if(valid(v.vo2wr)&&opt.modality==="cycle")add("循環応答","ΔVO₂/ΔWR "+fmt(v.vo2wr,1)+" mL/min/W",v.vo2wr<10?"10未満：酸素運搬・利用の低下を示唆し得ます。機序は非特異的。":"入力した実測回帰傾きを記録。",v.vo2wr<10?"caution":"neutral");
@@ -149,7 +145,6 @@ function calculate(raw){
  if(opt.modality!=="cycle"&&valid(v.vo2wr))warnings.push("ΔVO₂/ΔWRは原則自転車エルゴメータで解釈します。");
  if(valid(v.spoRest)&&valid(v.spoPeak)&&!opt.oxygen)warnings.push("SpO₂の比較には酸素投与条件の確認が必要です。");
  if(anyInput&&!valid(v.rer)&&valid(peak.relative))warnings.push("Peak RERが未入力です。負荷の程度は未評価。");
- if(valid(v.vePeak)&&valid(v.mvv)&&v.vePeak>v.mvv)warnings.push("Peak VEがMVVを超えています。測定法・測定条件を確認してください（負の換気予備能として表示）。");
  return {values:v,options:opt,errors,refs,refPeak,refAT,refPeakSource,refATSource,peak,at,rc,results,evals,warnings};
 }
 const api={NUMBERS,OPTIONS,calculate,jcsRef,weber,vent,jcsSeverity,pahPeak,pahPercent,pahSlope,fmt};

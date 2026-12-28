@@ -20,7 +20,7 @@
 <body>
 <header class="top">
   <div class="brand-wrap"><img class="brand-icon" src="./icon-192.png" alt="" width="48" height="48"><div><h1>CPX-Assessment</h1><p>心肺運動負荷試験・評価レポート</p></div></div>
-  <span class="version">v1.0</span>
+  <span class="version">v1.1</span>
 </header>
 <main>
 <div class="privacy-panel"><div><span class="privacy-dot"></span><strong>端末内計算・入力データ非保存</strong></div><p id="offline-status" role="status">オフライン準備状況を確認中</p></div>
@@ -34,7 +34,7 @@
 </div><div class="field-grid ">
 <div class="field select-field"><label for="modality">負荷方式</label><select id="modality" autocomplete="off"><option value="" selected>未選択</option><option value="cycle">自転車エルゴメータ</option><option value="treadmill">トレッドミル</option><option value="other">その他</option></select></div>
 <div class="field select-field"><label for="context">評価対象</label><select id="context" autocomplete="off"><option value="general" selected>一般・未分類</option><option value="hf">慢性心不全（安定期）</option><option value="pah">PAH</option><option value="pah_chd">先天性心疾患関連PAH</option></select></div>
-</div><p class="section-note section-bottom-note">年齢・性別・自転車エルゴメータ選択でJCS/JACRの日本人基準値を自動計算（適用年齢内）。心不全・PAH分類は対象を明示した場合のみ。</p></details><details class="section input-section" id="capacity" open><summary>運動耐容能・負荷<span>VO₂ / AT / RER</span></summary><div class="field select-field"><label for="unit">VO₂入力単位（Peak・AT・RC共通）</label><select id="unit" autocomplete="off"><option value="mlkg" selected>mL/kg/min（体重補正）</option><option value="mlmin">mL/min（絶対値）</option><option value="lmin">L/min（絶対値）</option></select></div><div class="field-grid ">
+</div><p class="section-note section-bottom-note">年齢・性別・自転車エルゴメータ選択でJCS/JACRの日本人基準値を自動計算（適用年齢内）。心不全・PAH分類は対象を明示した場合のみ。</p></details><details class="section input-section" id="capacity" open><summary>運動耐容能・負荷<span>VO₂ / AT / RER</span></summary><div class="field select-field"><label for="unit">装置出力のVO₂単位（Peak・AT・RC共通）</label><select id="unit" autocomplete="off"><option value="mlkg" selected>mL/kg/min（体重補正）</option><option value="mlmin">mL/min（絶対値）</option><option value="lmin">L/min（絶対値）</option></select></div><div class="field-grid ">
 <div class="field"><label for="peakVO2">Peak VO₂</label><div class="input-wrap"><input id="peakVO2" type="text" inputmode="decimal" autocomplete="off" placeholder="14.5" maxlength="12" aria-describedby="peakVO2-error"><span class="vo2-unit">mL/kg/min</span></div><small class="field-error" id="peakVO2-error"></small></div>
 <div class="field"><label for="atVO2">AT VO₂</label><div class="input-wrap"><input id="atVO2" type="text" inputmode="decimal" autocomplete="off" placeholder="9.5" maxlength="12" aria-describedby="atVO2-error"><span class="vo2-unit">mL/kg/min</span></div><small class="field-error" id="atVO2-error"></small></div>
 <div class="field"><label for="rcVO2">RC/RCP VO₂（任意）</label><div class="input-wrap"><input id="rcVO2" type="text" inputmode="decimal" autocomplete="off" placeholder="12.5" maxlength="12" aria-describedby="rcVO2-error"><span class="vo2-unit">mL/kg/min</span></div><small class="field-error" id="rcVO2-error"></small></div>
@@ -56,9 +56,8 @@
 <div class="field"><label for="petRest">安静 PETCO₂</label><div class="input-wrap"><input id="petRest" type="text" inputmode="decimal" autocomplete="off" placeholder="36" maxlength="12" aria-describedby="petRest-error"><span>mmHg</span></div><small class="field-error" id="petRest-error"></small></div>
 <div class="field"><label for="petAT">AT PETCO₂</label><div class="input-wrap"><input id="petAT" type="text" inputmode="decimal" autocomplete="off" placeholder="39" maxlength="12" aria-describedby="petAT-error"><span>mmHg</span></div><small class="field-error" id="petAT-error"></small></div>
 <div class="field"><label for="petPeak">Peak PETCO₂</label><div class="input-wrap"><input id="petPeak" type="text" inputmode="decimal" autocomplete="off" placeholder="35" maxlength="12" aria-describedby="petPeak-error"><span>mmHg</span></div><small class="field-error" id="petPeak-error"></small></div>
-</div><h3 class="input-subtitle" id="br-title">換気予備能・その他</h3><p class="section-note">MVVは装置・呼吸機能検査の値を入力。OUES・ΔVO₂/ΔWRは装置で算出した実測値を入力。</p><div class="field-grid ">
+</div><h3 class="input-subtitle" id="vent-other-title">その他の換気指標</h3><p class="section-note">OUES・ΔVO₂/ΔWRは装置で算出した実測値を入力。</p><div class="field-grid ">
 <div class="field"><label for="vePeak">Peak VE</label><div class="input-wrap"><input id="vePeak" type="text" inputmode="decimal" autocomplete="off" placeholder="45" maxlength="12" aria-describedby="vePeak-error"><span>L/min</span></div><small class="field-error" id="vePeak-error"></small></div>
-<div class="field"><label for="mvv">MVV</label><div class="input-wrap"><input id="mvv" type="text" inputmode="decimal" autocomplete="off" placeholder="80" maxlength="12" aria-describedby="mvv-error"><span>L/min</span></div><small class="field-error" id="mvv-error"></small></div>
 <div class="field"><label for="oues">OUES（任意）</label><div class="input-wrap"><input id="oues" type="text" inputmode="decimal" autocomplete="off" placeholder="1500" maxlength="12" aria-describedby="oues-error"><span>mL/min</span></div><small class="field-error" id="oues-error"></small></div>
 <div class="field"><label for="vo2wr">ΔVO₂/ΔWR</label><div class="input-wrap"><input id="vo2wr" type="text" inputmode="decimal" autocomplete="off" placeholder="9.5" maxlength="12" aria-describedby="vo2wr-error"><span>mL/min/W</span></div><small class="field-error" id="vo2wr-error"></small></div>
 </div><div class="field select-field"><label for="eov">運動時周期性換気（EOV）</label><select id="eov" autocomplete="off"><option value="" selected>未評価</option><option value="y">あり</option><option value="n">なし</option></select></div></details><details class="section input-section" id="circulation"><summary>循環応答<span>HR / BP / O₂ pulse</span></summary><div class="field-grid ">
@@ -82,12 +81,12 @@
 <div class="field"><label for="spoPeak">Peak SpO₂</label><div class="input-wrap"><input id="spoPeak" type="text" inputmode="decimal" autocomplete="off" placeholder="91" maxlength="12" aria-describedby="spoPeak-error"><span>%</span></div><small class="field-error" id="spoPeak-error"></small></div>
 <div class="field"><label for="spoMin">運動中最低 SpO₂</label><div class="input-wrap"><input id="spoMin" type="text" inputmode="decimal" autocomplete="off" placeholder="90" maxlength="12" aria-describedby="spoMin-error"><span>%</span></div><small class="field-error" id="spoMin-error"></small></div>
 </div><div class="field select-field"><label for="ecg">負荷時心電図</label><select id="ecg" autocomplete="off"><option value="" selected>未評価</option><option value="none">明らかな異常なし</option><option value="st">ST変化</option><option value="arrhythmia">不整脈</option><option value="both">ST変化・不整脈</option><option value="other">その他の異常</option></select></div><div class="field select-field"><label for="stop">検査終了理由</label><select id="stop" autocomplete="off"><option value="" selected>未確認</option><option value="leg">下肢疲労</option><option value="dyspnea">呼吸困難</option><option value="fatigue">全身疲労</option><option value="chest">胸部症状</option><option value="hemodynamic">血行動態・SpO₂</option><option value="ecg">心電図変化・不整脈</option><option value="planned">予定負荷到達</option><option value="other">その他</option></select></div><div class="field-grid ">
-<div class="field"><label for="borgDyspnea">息切れ Borg CR10</label><div class="input-wrap"><input id="borgDyspnea" type="text" inputmode="decimal" autocomplete="off" placeholder="5" maxlength="12" aria-describedby="borgDyspnea-error"><span>/10</span></div><small class="field-error" id="borgDyspnea-error"></small></div>
-<div class="field"><label for="borgLeg">下肢疲労 Borg CR10</label><div class="input-wrap"><input id="borgLeg" type="text" inputmode="decimal" autocomplete="off" placeholder="6" maxlength="12" aria-describedby="borgLeg-error"><span>/10</span></div><small class="field-error" id="borgLeg-error"></small></div>
-</div></details></form>
+<div class="field"><label for="borgDyspnea">息切れ Borg RPE</label><div class="input-wrap"><input id="borgDyspnea" type="text" inputmode="numeric" autocomplete="off" placeholder="13" maxlength="2" aria-describedby="borgDyspnea-error"><span>点</span></div><small class="field-error" id="borgDyspnea-error"></small></div>
+<div class="field"><label for="borgLeg">下肢疲労 Borg RPE</label><div class="input-wrap"><input id="borgLeg" type="text" inputmode="numeric" autocomplete="off" placeholder="15" maxlength="2" aria-describedby="borgLeg-error"><span>点</span></div><small class="field-error" id="borgLeg-error"></small></div>
+</div><p class="section-note section-bottom-note">Borg RPE（従来の6〜20）：6〜20の整数。6は負担なし、20は最大の負担。息切れ・下肢疲労をそれぞれ記録。</p></details></form>
 <section class="section results-section" id="results" tabindex="-1">
  <div class="section-header"><h2>計算結果</h2><span class="count" id="result-count">0 項目</span></div>
- <p class="section-note">有効な数値のみ計算します。未測定項目は正常・異常と判定しません。</p>
+ <p class="section-note">装置の実測VO₂を使用し、評価・派生指標を表示します。未測定項目は判定しません。</p>
  <div class="result-group"><h3>運動耐容能</h3><div class="result-grid" id="capacity-results"></div></div>
  <div class="result-group"><h3>換気効率・呼吸応答</h3><div class="result-grid" id="vent-results"></div></div>
  <div class="result-group"><h3>循環応答</h3><div class="result-grid" id="circulation-results"></div></div>
@@ -119,8 +118,10 @@
   <p>2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. Eur Heart J. 2022;43:3618–3731. doi:10.1093/eurheartj/ehac237.</p>
   <h3>循環・換気・酸素化</h3>
   <p>O₂ pulse=同時相の絶対VO₂(mL/min)÷HR(bpm)。一回拍出量×動静脈酸素較差を反映する間接指標で、SVの直接測定ではない。HR予測最大値=220−年齢（慣用的な参考式）、予備能使用率=100×(Peak HR−安静HR)/(予測最大HR−安静HR)。薬剤・調律・ペーシング・負荷条件に依存し、変時性不全の自動診断なし。HR recovery=Peak HR−終了1分後HR（回復条件に依存）。</p>
-  <p>Breathing reserve=100×(1−Peak VE/MVV)。15%未満は換気予備能低下の目安。MVVの計測条件を確認。OUESとΔVO₂/ΔWRは回帰結果の入力のみ（終点から推定しない）。OUESはVO₂(mL/min)とlog₁₀ VE(L/min)の回帰傾き。自転車でΔVO₂/ΔWR&lt;10は酸素運搬・利用低下を示唆し得るが非特異的。PETCO₂・SpO₂・BPの差は各時相の実測値から計算する。</p>
-  <p>Forman DE et al. Cardiopulmonary Exercise Testing: Relevant But Underused. J Am Coll Cardiol. 2010;56:344–353. CPET criteria for advanced therapies in patients with heart failure. Heart Fail Rev. 2024 (PMCID: PMC11261342).</p>
+  <p>OUESとΔVO₂/ΔWRは回帰結果の入力のみ（終点から推定しない）。OUESはVO₂(mL/min)とlog₁₀ VE(L/min)の回帰傾き。自転車でΔVO₂/ΔWR&lt;10は酸素運搬・利用低下を示唆し得るが非特異的。PETCO₂・SpO₂・BPの差は各時相の実測値から計算する。</p>
+  <p>Forman DE et al. Cardiopulmonary Exercise Testing: Relevant But Underused. J Am Coll Cardiol. 2010;56:344–353.</p>
+  <h3>Borg RPE（6〜20）</h3>
+  <p>従来の自覚的運動強度の尺度。6〜20の整数を記録し、別の尺度への換算は行いません。AHA. Recommendations for Clinical Exercise Laboratories. Circulation. 2009;119:3144–3161. Table 1.</p>
  </div>
 </details>
 <footer class="information"><p>診療補助用の試作版です。実測値・原波形・測定条件を医師が確認し、臨床で使用する前に院内で妥当性を検証してください。検査の実施可否・中止・治療方針の決定には使用しないでください。</p><p>入力データは記録・送信しません。アプリの静的ファイルのみオフライン用に保存。OS画面保持やクリップボード等はアプリ側で完全に制御できません。</p></footer>

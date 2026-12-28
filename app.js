@@ -76,8 +76,8 @@
   const hasMeasurements=keys.some(k=>valid(v[k]))||["atStatus","pulsePattern","eov","ecg","stop"].some(k=>o[k]);
   if(!hasMeasurements)return "測定値を入力してください。";
   group("基本・負荷条件",[line("age","歳"),option("sex","性別"),line("height","cm"),line("weight","kg"),option("modality","負荷方式"),option("context","評価対象"),line("ramp","W/min"),line("duration","分")]);
-  const peakExtra=o.unit!=="mlkg"?result("peak"):valid(s.peak.absolute)?"Peak VO₂（絶対値）："+fmt(s.peak.absolute/1000,2)+" L/min":null;
-  const atExtra=o.unit!=="mlkg"?result("at"):valid(s.at.absolute)?"AT VO₂（絶対値）："+fmt(s.at.absolute/1000,2)+" L/min":null;
+  const peakExtra=o.unit!=="mlkg"&&valid(s.peak.relative)?"Peak VO₂（体重補正）："+fmt(s.peak.relative,1)+" mL/kg/min":null;
+  const atExtra=o.unit!=="mlkg"&&valid(s.at.relative)?"AT VO₂（体重補正）："+fmt(s.at.relative,1)+" mL/kg/min":null;
   group("運動耐容能",[
    line("peakVO2",unit),peakExtra,result("peakPct"),valid(s.refPeak)&&valid(v.peakVO2)?"Peak基準値："+fmt(s.refPeak,1)+" mL/kg/min（"+s.refPeakSource+"）":null,
    line("atVO2",unit),atExtra,option("atStatus","AT"),result("atPct"),valid(s.refAT)&&valid(v.atVO2)?"AT基準値："+fmt(s.refAT,1)+" mL/kg/min（"+s.refATSource+"）":null,
@@ -88,7 +88,7 @@
    line("slope"),option("slopeMethod","Slope算出範囲"),valid(v.slope)&&s.refs?"SlopeのJCS基準："+fmt(s.refs.slope,1):null,
    line("nadir"),valid(v.nadir)&&s.refs?"MinimumのJCS基準："+fmt(s.refs.nadir,1):null,line("ratioAT"),
    line("petRest","mmHg"),line("petAT","mmHg"),line("petPeak","mmHg"),result("petDelta"),
-   line("vePeak","L/min"),line("mvv","L/min"),result("br"),line("oues","mL/min"),line("vo2wr","mL/min/W"),option("eov","EOV")
+   line("vePeak","L/min"),line("oues","mL/min"),line("vo2wr","mL/min/W"),option("eov","EOV")
   ]);
   const bp=(k1,k2,label)=>valid(v[k1])||valid(v[k2])?label+"："+(v[k1]??"—")+"/"+(v[k2]??"—")+" mmHg":null;
   group("循環応答",[
@@ -96,7 +96,7 @@
    result("hrPct"),result("hrReserve"),result("hrRecovery"),bp("sbpRest","dbpRest","安静血圧"),bp("sbpPeak","dbpPeak","Peak血圧"),result("sbpDelta"),
    result("atPulse"),result("oPulse"),option("pulsePattern","O₂ pulse波形")
   ]);
-  group("酸素化・終了所見",[option("oxygen","酸素投与条件"),line("spoRest","%"),line("spoAT","%"),line("spoPeak","%"),line("spoMin","%"),result("spoDelta"),result("spoNadirDelta"),option("ecg","負荷時心電図"),option("stop","終了理由"),line("borgDyspnea","/10"),line("borgLeg","/10")]);
+  group("酸素化・終了所見",[option("oxygen","酸素投与条件"),line("spoRest","%"),line("spoAT","%"),line("spoPeak","%"),line("spoMin","%"),result("spoDelta"),result("spoNadirDelta"),option("ecg","負荷時心電図"),option("stop","終了理由"),line("borgDyspnea","点（6〜20）"),line("borgLeg","点（6〜20）")]);
   group("評価（参考）",s.evals.map(e=>"・"+e.title+"："+e.body));
   group("確認事項",s.warnings.map(w=>"・"+w));
   return "CPX検査レポート\n"+chunks.join("\n\n");
