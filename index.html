@@ -20,7 +20,7 @@
 <body>
 <header class="top">
   <div class="brand-wrap"><img class="brand-icon" src="./icon-192.png" alt="" width="48" height="48"><div><h1>CPX-Assessment</h1><p>心肺運動負荷試験・評価レポート</p></div></div>
-  <span class="version">v1.1</span>
+  <span class="version">v1.3</span>
 </header>
 <main>
 <div class="privacy-panel"><div><span class="privacy-dot"></span><strong>端末内計算・入力データ非保存</strong></div><p id="offline-status" role="status">オフライン準備状況を確認中</p></div>
@@ -83,7 +83,11 @@
 </div><div class="field select-field"><label for="ecg">負荷時心電図</label><select id="ecg" autocomplete="off"><option value="" selected>未評価</option><option value="none">明らかな異常なし</option><option value="st">ST変化</option><option value="arrhythmia">不整脈</option><option value="both">ST変化・不整脈</option><option value="other">その他の異常</option></select></div><div class="field select-field"><label for="stop">検査終了理由</label><select id="stop" autocomplete="off"><option value="" selected>未確認</option><option value="leg">下肢疲労</option><option value="dyspnea">呼吸困難</option><option value="fatigue">全身疲労</option><option value="chest">胸部症状</option><option value="hemodynamic">血行動態・SpO₂</option><option value="ecg">心電図変化・不整脈</option><option value="planned">予定負荷到達</option><option value="other">その他</option></select></div><div class="field-grid ">
 <div class="field"><label for="borgDyspnea">息切れ Borg RPE</label><div class="input-wrap"><input id="borgDyspnea" type="text" inputmode="numeric" autocomplete="off" placeholder="13" maxlength="2" aria-describedby="borgDyspnea-error"><span>点</span></div><small class="field-error" id="borgDyspnea-error"></small></div>
 <div class="field"><label for="borgLeg">下肢疲労 Borg RPE</label><div class="input-wrap"><input id="borgLeg" type="text" inputmode="numeric" autocomplete="off" placeholder="15" maxlength="2" aria-describedby="borgLeg-error"><span>点</span></div><small class="field-error" id="borgLeg-error"></small></div>
-</div><p class="section-note section-bottom-note">Borg RPE（従来の6〜20）：6〜20の整数。6は負担なし、20は最大の負担。息切れ・下肢疲労をそれぞれ記録。</p></details></form>
+</div><p class="section-note section-bottom-note">Borg RPE（従来の6〜20）：6〜20の整数。6は負担なし、20は最大の負担。息切れ・下肢疲労をそれぞれ記録。</p></details>
+<details class="section input-section" id="narrative-input" open>
+ <summary>文章所見の判定<span>カルテ記載用</span></summary>
+ <p class="section-note">Peak VO₂・AT・VE/VCO₂ slope等は自動反映。運動耐容能と換気効率は参考基準による自動判定または医師判定を選択できます。</p><div class="field-grid narrative-assess-grid"><div class="field select-field"><label for="capacityJudgement">運動耐容能</label><select id="capacityJudgement" autocomplete="off"><option value="auto">自動（%pred参考区分）</option><option value="normal">正常範囲</option><option value="mild">軽度低下</option><option value="moderate">中等度低下</option><option value="severe">高度低下</option><option value="hold">判定保留</option></select></div><div class="field select-field"><label for="ventilationJudgement">換気効率</label><select id="ventilationJudgement" autocomplete="off"><option value="auto">自動（slope参考判定）</option><option value="normal">正常範囲</option><option value="low">低下</option><option value="hold">判定保留</option></select></div></div><p class="section-note section-bottom-note">自動：JCS/JACR心不全の%pred区分（80・60・40%）を参考。VE/VCO₂ slope 30を目安。年齢、測定区間、負荷の程度、疾患背景に応じて修正してください。</p><h3 class="input-subtitle">循環応答（医師判定）</h3><div class="field-grid"><div class="field select-field"><label for="pulseJudgement">O₂ pulse</label><select id="pulseJudgement" autocomplete="off"><option value="">未評価</option><option value="normal">正常</option><option value="abnormal">異常</option></select></div><div class="field select-field"><label for="hrJudgement">心拍応答</label><select id="hrJudgement" autocomplete="off"><option value="">未評価</option><option value="normal">正常</option><option value="abnormal">異常</option></select></div><div class="field select-field"><label for="bpJudgement">血圧応答</label><select id="bpJudgement" autocomplete="off"><option value="">未評価</option><option value="normal">正常</option><option value="abnormal">異常</option></select></div></div><h3 class="input-subtitle">運動中の有意な所見（医師判定）</h3><div class="field-grid"><div class="field select-field"><label for="significantArrhythmia">不整脈</label><select id="significantArrhythmia" autocomplete="off"><option value="">未評価</option><option value="no">なし</option><option value="yes">あり</option></select></div><div class="field select-field"><label for="significantST">ST変化</label><select id="significantST" autocomplete="off"><option value="">未評価</option><option value="no">なし</option><option value="yes">あり</option></select></div><div class="field select-field"><label for="significantSpO2">SpO₂低下</label><select id="significantSpO2" autocomplete="off"><option value="">未評価</option><option value="no">なし</option><option value="yes">あり</option></select></div></div><h3 class="input-subtitle">主な運動制限因子（医師判定）</h3><div class="field select-field"><label for="limiter">制限因子</label><select id="limiter" autocomplete="off"><option value="">未評価</option><option value="cardiac">心血管系</option><option value="respiratory">呼吸系</option><option value="deconditioning">deconditioning（廃用・体力低下）</option><option value="cardiacRespiratory">心血管系・呼吸系</option><option value="cardiacDeconditioning">心血管系・deconditioning</option><option value="respiratoryDeconditioning">呼吸系・deconditioning</option><option value="mixed">心血管系・呼吸系・deconditioning</option><option value="none">明らかな制限因子なし</option><option value="hold">判定保留</option></select></div><p class="section-note section-bottom-note">制限因子や所見の有意性は自動決定しません。原波形・臨床背景・呼吸機能などから選択してください。未評価は「なし」として扱いません。</p></details>
+</form>
 <section class="section results-section" id="results" tabindex="-1">
  <div class="section-header"><h2>計算結果</h2><span class="count" id="result-count">0 項目</span></div>
  <p class="section-note">装置の実測VO₂を使用し、評価・派生指標を表示します。未測定項目は判定しません。</p>
@@ -97,6 +101,11 @@
  <h2>評価所見</h2>
  <p class="section-note">数値・波形所見に基づく参考評価。運動制限の機序・診断・治療方針は自動確定しません。</p>
  <div id="eval-list" class="eval-list"></div>
+</section>
+<section class="section narrative-section" id="narrative-results">
+ <div class="section-header"><h2>カルテ記載用所見（文章）</h2></div>
+ <p class="section-note">測定値と上記の医師判定を文章に整形。下の詳細レポートは従来のままです。</p>
+ <pre class="chart-text narrative-text" id="narrative-text">測定値または所見の判定を入力してください。</pre>
 </section>
 <section class="section">
  <h2>カルテ記載用レポート</h2>
@@ -120,9 +129,115 @@
   <p>O₂ pulse=同時相の絶対VO₂(mL/min)÷HR(bpm)。一回拍出量×動静脈酸素較差を反映する間接指標で、SVの直接測定ではない。HR予測最大値=220−年齢（慣用的な参考式）、予備能使用率=100×(Peak HR−安静HR)/(予測最大HR−安静HR)。薬剤・調律・ペーシング・負荷条件に依存し、変時性不全の自動診断なし。HR recovery=Peak HR−終了1分後HR（回復条件に依存）。</p>
   <p>OUESとΔVO₂/ΔWRは回帰結果の入力のみ（終点から推定しない）。OUESはVO₂(mL/min)とlog₁₀ VE(L/min)の回帰傾き。自転車でΔVO₂/ΔWR&lt;10は酸素運搬・利用低下を示唆し得るが非特異的。PETCO₂・SpO₂・BPの差は各時相の実測値から計算する。</p>
   <p>Forman DE et al. Cardiopulmonary Exercise Testing: Relevant But Underused. J Am Coll Cardiol. 2010;56:344–353.</p>
+  <h3>文章所見の参考区分</h3>
+  <p>運動耐容能の参考区分はJCS/JACR 2021 Table 9の慢性心不全基準（%pred 80・60・40）を使用。心不全以外では参考区分にとどめ、医師判定で変更可能。換気効率はVE/VCO₂ slope 30未満を正常範囲の目安、30以上を低下示唆の目安とする簡易評価（AHA Clinician’s Guide to Cardiopulmonary Exercise Testing in Adults, Circulation. 2010;122:191–225, doi:10.1161/CIR.0b013e3181e52e69）。年齢・性別・測定区間等の影響を考慮。O₂ pulse・HR・BPの異常、有意な不整脈・ST変化・SpO₂低下、運動制限因子は医師が選択する。自動的な診断・治療判断は行わない。</p>
   <h3>Borg RPE（6〜20）</h3>
   <p>従来の自覚的運動強度の尺度。6〜20の整数を記録し、別の尺度への換算は行いません。AHA. Recommendations for Clinical Exercise Laboratories. Circulation. 2009;119:3144–3161. Table 1.</p>
  </div>
+</details>
+<details class="section learning-guide" id="learning-guide">
+ <summary>CPX判読ガイド（図解）<span>9枚の模式図</span></summary>
+ <p class="guide-intro">帳票の数値を転記するだけでなく、負荷条件 → 運動耐容能 → AT・RC → 換気効率 → 循環応答 → 酸素化・制限因子の順で確認します。図はすべて学習用の架空の模式図です。実際の判定は装置の基準・原波形・臨床背景に基づいて行います。</p>
+ <section class="guide-part">
+  <h3>帳票のどこを見る？</h3>
+  <p>解析データの各時相（Rest、Warm Up、AT、RC、Peak）と、下の解析結果・回帰計算欄を使い分けます。</p>
+  <dl class="guide-map">
+   <dt>Peak VO₂・%pred</dt><dd>「解析結果」の Peak VO2（mL/min/kg）、比（%）、基準値。基準値はアプリの装置基準Peak VO₂欄に優先入力できます。解析データのPeak列では VO2/W が体重補正VO₂です（単位を確認）。</dd>
+   <dt>AT VO₂・METs・HR・WR</dt><dd>AT V-Slope、AT trendの候補を波形で確認したうえで、採用したAT時点の VO2/W・METS・HR・WR を使用します。AT-1min列はATそのものではありません。ATやRCが判定不能なら空欄にします。</dd>
+   <dt>Peak RER</dt><dd>解析データのPeak列の R（VCO₂/VO₂）。</dd>
+   <dt>O₂ pulse・Peak HR</dt><dd>Peak VO2/HR（mL/beat）、Peak HR、比（%）。O₂ pulseはPeak値だけでなく経時変化を評価します。</dd>
+   <dt>VE/VCO₂ slope</dt><dd>「解析結果」の VE vs. VCO2 slope。minimum VE/VCO2 や解析データの VE/VCO2（AT・Peakなどの時点の比）とは別です。</dd>
+   <dt>ΔVO₂/ΔWR</dt><dd>「回帰計算」の ΔVO2/ΔWR（mL/min/W）。解析データの VO2/W（mL/min/kg）とは異なります。</dd>
+   <dt>PETCO₂（呼気終末CO₂分圧）</dt><dd>提示された形式の帳票は ETCO2 が濃度（%）表記。アプリは分圧（mmHg）なので、その数値を直接入力しないでください。装置で分圧を確認するか、条件を確認して換算した値を入力します。不明なら空欄にします。</dd>
+   <dt>VE・Borg・その他</dt><dd>Peak列 VE（L/min）。コメント欄のSOB、LFは施設の略号定義を確認（一般に息切れ・下肢疲労）。血圧・心電図・SpO₂は別の測定記録で確認します。</dd>
+  </dl>
+  <h4>下段の複合グラフ：6系列</h4>
+  <p>提示された帳票形式の凡例に対応します。実際の表示色は装置設定で変わるため、系列名と単位・縦軸を優先してください。</p>
+  <div class="guide-series">
+   <div><i class="swatch swatch-hr"></i><strong>HR</strong><span>心拍数</span></div>
+   <div><i class="swatch swatch-r"></i><strong>R</strong><span>RER</span></div>
+   <div><i class="swatch swatch-vo2"></i><strong>VO₂</strong><span>酸素摂取量（mL/min）</span></div>
+   <div><i class="swatch swatch-vevo2"></i><strong>VE/VO₂</strong><span>酸素の換気当量</span></div>
+   <div><i class="swatch swatch-vevco2"></i><strong>VE/VCO₂</strong><span>二酸化炭素の換気当量</span></div>
+   <div><i class="swatch swatch-wr"></i><strong>WR</strong><span>仕事率（W）</span></div>
+  </div>
+  <p class="guide-note">複合グラフは系列ごとに縦軸が異なります。O₂ pulse、V-slope（VCO₂ vs VO₂）、VE vs VCO₂、VEの周期性、呼気終末ガス分圧、血圧・心電図・SpO₂の時間変化は別の表示や記録で確認します。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>1</span> 負荷が適切か・努力度を確認</h3>
+  <div class="guide-look">見る系列：WR、VO₂、R（時間軸）</div>
+  <figure class="guide-figure"><img src="./guide-ramp.png" alt="安静、ウォームアップ、ランプ負荷、回復期のWRとVO₂の模式図"><figcaption>ランプ負荷ではWRが増加し、VO₂も時間差を伴って増加する。回復期にはWRとVO₂が低下する。</figcaption></figure>
+  <ol><li>負荷方式、Ramp（W/min）、実負荷時間、終了理由、データの欠損やノイズを確認。</li><li>Peak RER（R）を確認。1.10以上は十分な努力を支持する目安です［1］。低値でも症状や循環・呼吸制限による終了などを考慮します。</li><li>Borg RPE（6〜20）、症状、HR、負荷終了時の状況を合わせて評価します。</li></ol>
+  <p class="guide-note">RERだけでは最大努力を断定できません。これは終了後の判読手順であり、実施・中止基準ではありません。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>2</span> 運動耐容能を評価</h3>
+  <div class="guide-look">見る欄：Peak VO₂、比（%）、基準値、AT VO₂</div>
+  <p>Peak VO₂の実測値（体重補正値）と年齢・性別などで補正した%predを併記します。ATも負荷耐容能の指標として評価します。</p>
+  <div class="guide-thresholds"><div><strong>80%以上</strong>正常域</div><div><strong>60〜80%未満</strong>軽度低下</div><div><strong>40〜60%未満</strong>中等度低下</div><div><strong>40%未満</strong>高度低下</div></div>
+  <p>JCS/JACRの慢性心不全における基準値比の参考区分［1］。装置の予測式、負荷方式、肥満・体組成、努力度も考慮し、必要に応じ医師判定で修正します。低値だけでは制限因子を特定できません。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>3</span> AT・RCの位置を確認</h3>
+  <div class="guide-look">見る系列：V-slope、VE/VO₂、VE/VCO₂、PETO₂、PETCO₂</div>
+  <figure class="guide-figure"><img src="./guide-vslope.png" alt="横軸VO₂、縦軸VCO₂の回帰直線がATで急になる模式図"><figcaption>V-slope法：横軸VO₂、縦軸VCO₂。ATの候補はVCO₂増加の傾きが大きくなる屈曲点。</figcaption></figure>
+  <figure class="guide-figure"><img src="./guide-at-rc.png" alt="ATでVE/VO₂とPETO₂が上向き、RCでVE/VCO₂が上向きPETCO₂が低下する模式図"><figcaption>上：換気当量。下：呼気終末ガス分圧の相対的な推移。実測値・単位の大きさを表す図ではない。</figcaption></figure>
+  <ol><li><strong>AT：</strong>V-slopeの屈曲を探し、VE/VO₂が上昇に転じる一方でVE/VCO₂がまだ上昇しないこと、PETO₂の上昇とPETCO₂の維持・上昇を照合します。</li><li><strong>RC（RCP）：</strong>VE/VCO₂も上昇し、PETCO₂が低下へ転じる時点を確認します。</li><li>両者を複数の系列で確認し、採用した時点のVO₂、METs、HR、WRを記録します［1,2］。</li></ol>
+  <p class="guide-note">R＝1の時点をATと決めたり、単独の変化だけで判定したりしません。過換気や不規則呼吸等で判別困難なら「判定不能」として扱います。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>4</span> 換気効率を評価</h3>
+  <div class="guide-look">見る系列：VE vs VCO₂、VE/VCO₂、PETCO₂</div>
+  <figure class="guide-figure"><img src="./guide-ve-vco2.png" alt="二酸化炭素排出量に対する換気量の傾きが大きい例と小さい例"><figcaption>VE/VCO₂ slope：横軸VCO₂、縦軸VEの回帰傾き。大きいほど同じCO₂排出に対して換気量が多い。</figcaption></figure>
+  <ol><li>装置の回帰結果と算出区間を確認（RCまで、全負荷など）。</li><li>アプリの文章所見では30を簡易判定の目安にしていますが、提示された帳票形式の基準（≤34）など、装置・施設基準を優先して医師判定を変更してください。年齢・性別・算出範囲で変わります。</li><li>Minimum VE/VCO₂、AT VE/VCO₂、PETCO₂の推移も合わせます。高いslopeと低いPETCO₂は心不全や肺血管障害などでみられますが、特異的ではありません［1–3］。</li></ol>
+  <p class="guide-note">時間グラフの VE/VCO₂ は各時点の比。VE vs VCO₂ の回帰傾き（slope）とは区別します。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>5</span> 酸素運搬・利用の応答を確認</h3>
+  <div class="guide-look">見る系列：VO₂/HR（O₂ pulse） vs 時間、VO₂ vs WR</div>
+  <figure class="guide-figure"><img src="./guide-oxygen-pulse.png" alt="O₂ pulseが上昇する例、早期平坦化する例、後半低下する例"><figcaption>O₂ pulse：負荷とともに上昇することが多い。早期平坦化や低下がないかを、負荷・心拍波形と照合。</figcaption></figure>
+  <p>O₂ pulse（mL/beat）＝絶対VO₂（mL/min）÷HR（bpm）。一回拍出量と動静脈酸素較差を反映する間接指標であり、SVそのものではありません。Peakの比（%）と経時波形の両方を確認。終盤の緩やかな平坦化は生理的な場合もあり、早期平坦化・低下だけで心筋虚血や心機能障害を確定できません［2,4］。</p>
+  <figure class="guide-figure"><img src="./guide-vo2-wr.png" alt="横軸WR、縦軸VO₂で、直線的に増加する例と途中から増加が鈍る例"><figcaption>ΔVO₂/ΔWR：自転車負荷ではおおむね10 mL/min/W前後が参考。低値や途中の傾きの鈍化を確認する。</figcaption></figure>
+  <p>VO₂と仕事率の関係は酸素運搬・利用を評価する補助指標です。負荷条件、測定区間、運動効率などの影響も受けます。装置の回帰結果を使用し、Peak VO₂とPeak WRだけの割り算では代用しません［1,2］。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>6</span> HR・血圧・心電図を確認</h3>
+  <div class="guide-look">見る系列：HR vs 時間・WR、BP記録、負荷時ECG</div>
+  <figure class="guide-figure"><img src="./guide-hr-bp.png" alt="負荷に伴いHRが上昇する例と上昇が乏しい例、収縮期血圧が上昇する例と途中で低下する例"><figcaption>上：HR応答。下：収縮期血圧応答。通常は負荷増加に伴い上昇。異常の判定は薬剤や測定条件を含めて行う。</figcaption></figure>
+  <p>HRの増加量、予備能の使用率、負荷後の回復を確認。β遮断薬、AF、ペーシング、努力度、回復条件等を考慮します。収縮期血圧の上昇が乏しい・途中で低下する等の所見は測定誤差を除外して評価します。ST変化・不整脈は元の心電図で有意性を判断し、アプリの医師判定に反映します。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>7</span> 運動時周期性換気（EOV）を確認</h3>
+  <div class="guide-look">見る系列：VE（L/min） vs 時間</div>
+  <figure class="guide-figure"><img src="./guide-eov.png" alt="分時換気量が滑らかに増加する例と、増減を周期的に繰り返す例"><figcaption>EOVの模式図。負荷中に換気量の規則的な増減が繰り返されるパターンに注目する。</figcaption></figure>
+  <p>VEそのものの経時波形を確認します。VE/VCO₂の波形だけでEOVと決めず、持続時間、振幅、周期性と呼吸アーチファクトを確認。定義は文献や装置で異なるため、施設の定義を用います［1,2］。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>8</span> 酸素化を確認</h3>
+  <div class="guide-look">見る系列：SpO₂ vs 時間、酸素投与条件</div>
+  <figure class="guide-figure"><img src="./guide-spo2.png" alt="負荷中に酸素飽和度が保たれる例と低下する例"><figcaption>SpO₂の経時推移。安静値、AT、Peak、運動中の最低値を比較。</figcaption></figure>
+  <p>体動などによる信号不良を除外し、室内気か酸素投与下かを確認します。肺血管疾患・心内シャントなどでは安静時の低値や負荷に伴う変化も背景に応じて評価し、臨床的な有意性は医師が判定します。</p>
+ </section>
+ <section class="guide-part">
+  <h3><span>9</span> 主な運動制限因子を整理</h3>
+  <p>Peak VO₂・AT低下はいずれの機序でも起こり得ます。次の特徴を組み合わせて考えます。</p>
+  <dl class="guide-map">
+   <dt>心血管系</dt><dd>O₂ pulseの早期平坦化・低下、ΔVO₂/ΔWR低値や鈍化、HR/BP応答の異常、ECG変化などを照合。肺血管障害ではVE/VCO₂ slope高値、PETCO₂低値、酸素化低下なども参考［2,3］。</dd>
+   <dt>呼吸系</dt><dd>呼吸困難、換気量・換気パターン、酸素化の異常など。必要に応じ呼吸機能検査等を照合します。換気予備能は本アプリの入力対象外であり、このアプリだけで呼吸系制限を除外できません。</dd>
+   <dt>Deconditioning（廃用・体力低下）</dt><dd>Peak VO₂やATが低く、循環・換気効率・酸素化などが比較的保たれる場合に考慮。疾患や負荷不足、貧血、末梢筋障害なども検討します。単独の所見では確定できません。</dd>
+  </dl>
+  <p class="guide-note">複数の制限因子が重なることがあります。数値から原因を自動確定せず、最終的には「文章所見の判定」で医師が選択します。判断に必要な波形がない場合は判定保留を選択できます。</p>
+ </section>
+ <section class="guide-part guide-references">
+  <h3>参考文献</h3>
+  <ol>
+   <li>JCS/JACR 2021 Guideline on Rehabilitation in Patients With Cardiovascular Disease. Circ J. 2023;87:155–235. Fig. 2, Tables 8–9. doi:10.1253/circj.CJ-22-0234.</li>
+   <li>Glaab T, Taube C. Practical guide to cardiopulmonary exercise testing in adults. Respir Res. 2022;23:9. doi:10.1186/s12931-021-01895-6.</li>
+   <li>2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. Eur Heart J. 2022;43:3618–3731. doi:10.1093/eurheartj/ehac237.</li>
+   <li>AHA. Clinician’s Guide to Cardiopulmonary Exercise Testing in Adults. Circulation. 2010;122:191–225. doi:10.1161/CIR.0b013e3181e52e69.</li>
+  </ol>
+  <p>模式図は本ガイドのために独自作成。実患者データ・帳票画像・論文の転載図は使用していません。9-panelの番号や系列の配置は機種・表示設定によって異なります。</p>
+ </section>
 </details>
 <footer class="information"><p>診療補助用の試作版です。実測値・原波形・測定条件を医師が確認し、臨床で使用する前に院内で妥当性を検証してください。検査の実施可否・中止・治療方針の決定には使用しないでください。</p><p>入力データは記録・送信しません。アプリの静的ファイルのみオフライン用に保存。OS画面保持やクリップボード等はアプリ側で完全に制御できません。</p></footer>
 </main>

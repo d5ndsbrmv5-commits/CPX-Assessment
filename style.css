@@ -139,3 +139,46 @@ fieldset{min-width:0;border:0;padding:0;margin:0}
 .field-grid .field:has(.vo2-unit) .input-wrap span{font-size:.68rem}
 @media(max-width:360px){main{padding:0 10px}.section{padding:14px 11px}.input-wrap{padding-right:5px}.input-wrap span{font-size:.65rem}.input-wrap input{padding-left:6px}.select-field select{font-size:15px}.brand-wrap h1{font-size:1.1rem}}
 @media(max-width:480px){#basic .field-grid:has(#modality){grid-template-columns:1fr}}
+
+/* Narrative output and independent clinician judgement inputs */
+.narrative-section{border-color:#bccfe9}
+.narrative-text{background:#f4f7fc;border:1px solid #dce6f2;line-height:1.85;font-size:.86rem;min-height:88px}
+@media(max-width:480px){.narrative-assess-grid{grid-template-columns:1fr}}
+
+/* Illustrated learning material; separate from clinical input and reports. */
+.learning-guide{border-color:#bfd5d7}
+.learning-guide summary{display:flex;align-items:center;gap:8px;font-weight:750;cursor:pointer;list-style:none;font-size:1rem;color:#205b62}
+.learning-guide summary::-webkit-details-marker{display:none}
+.learning-guide summary::after{content:"+";font-size:1.3rem;color:#205b62;margin-left:auto}
+.learning-guide[open] summary::after{content:"−"}
+.learning-guide summary span{font-size:.7rem;font-weight:500;color:var(--muted);margin-left:auto;text-align:right}
+.learning-guide[open] summary{padding-bottom:12px;border-bottom:1px solid #d9e6e8}
+.learning-guide p,.learning-guide dd,.learning-guide li{font-size:.86rem;line-height:1.75;overflow-wrap:anywhere}
+.learning-guide p{margin:9px 0;color:#3e5768}
+.guide-intro{background:#eef7f6;border:1px solid #d6e9e6;border-radius:10px;padding:10px 12px}
+.guide-part{padding:17px 0 12px;border-bottom:1px solid #e0e8eb;min-width:0}
+.guide-part:last-child{border-bottom:0;padding-bottom:0}
+.guide-part h3{font-size:1.06rem;margin:0 0 8px;line-height:1.5;color:#1c4d57}
+.guide-part h3 span{display:inline-flex;align-items:center;justify-content:center;background:#e5f1ef;border-radius:7px;color:#22665f;min-width:27px;height:27px;margin-right:3px;font-variant-numeric:tabular-nums}
+.guide-part h4{font-size:.93rem;margin:18px 0 6px}
+.guide-map{margin:10px 0;border:1px solid #dce6eb;border-radius:10px;overflow:hidden}
+.guide-map dt{padding:10px 12px 0;background:#f4f8fa;font-size:.85rem;font-weight:750;color:#245b6b}
+.guide-map dd{margin:0;padding:4px 12px 11px;background:#f4f8fa;color:#354b5e}
+.guide-map dd+dt{border-top:1px solid #dae5ea}
+.guide-series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.guide-series>div{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;min-width:0;padding:8px;border:1px solid #dce5eb;border-radius:8px}
+.guide-series strong{font-size:.87rem}
+.guide-series span{font-size:.72rem;color:var(--muted);flex-basis:100%;overflow-wrap:anywhere}
+.swatch{width:19px;height:4px;border-radius:2px;display:inline-block}
+.swatch-hr{background:#67b5d2}.swatch-r{background:#b99b29}.swatch-vo2{background:#35455d}.swatch-vevo2{background:#3a9b69}.swatch-vevco2{background:#9873bb}.swatch-wr{background:#b34554}
+.guide-look{background:#eaf3f5;color:#245b6b;font-size:.78rem;font-weight:700;border-radius:8px;padding:8px 10px;margin:8px 0 10px;overflow-wrap:anywhere}
+.guide-figure{margin:10px 0 12px;border:1px solid #dce6eb;border-radius:10px;background:#fff;overflow:hidden}
+.guide-figure img{display:block;width:100%;height:auto}
+.guide-figure figcaption{background:#f4f7fa;border-top:1px solid #e0e8ed;padding:9px 11px;font-size:.78rem;line-height:1.6;color:#40566a}
+.guide-part ol{margin:9px 0;padding-left:23px;color:#334c5e}
+.guide-part li+li{margin-top:7px}
+.learning-guide .guide-note{font-size:.79rem;margin-top:10px;background:#f6f8fb;border-left:3px solid #91aabb;border-radius:4px;padding:8px 10px}
+.guide-thresholds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.guide-thresholds div{border:1px solid #dce6eb;background:#f5f8fa;border-radius:8px;padding:10px;font-size:.76rem;color:#455c6e}
+.guide-thresholds strong{display:block;font-size:.92rem;color:#245b6b}
+.guide-references li,.guide-references p{font-size:.75rem;overflow-wrap:anywhere}

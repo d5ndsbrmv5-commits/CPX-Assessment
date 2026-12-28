@@ -29,7 +29,14 @@ const OPTIONS={
  eov:{y:"あり",n:"なし"},
  ecg:{none:"明らかな異常なし",st:"ST変化",arrhythmia:"不整脈",both:"ST変化・不整脈",other:"その他の異常"},
  stop:{leg:"下肢疲労",dyspnea:"呼吸困難",fatigue:"全身疲労",chest:"胸部症状",hemodynamic:"血行動態・SpO₂",ecg:"心電図変化・不整脈",planned:"予定負荷到達",other:"その他"},
- recovery:{active:"運動継続・クールダウン",passive:"運動停止",other:"その他"}
+ recovery:{active:"運動継続・クールダウン",passive:"運動停止",other:"その他"},
+ capacityJudgement:{auto:"自動（%pred参考区分）",normal:"正常範囲",mild:"軽度低下",moderate:"中等度低下",severe:"高度低下",hold:"判定保留"},
+ ventilationJudgement:{auto:"自動（slope参考判定）",normal:"正常範囲",low:"低下",hold:"判定保留"},
+ pulseJudgement:{normal:"正常",abnormal:"異常"},hrJudgement:{normal:"正常",abnormal:"異常"},bpJudgement:{normal:"正常",abnormal:"異常"},
+ significantArrhythmia:{no:"なし",yes:"あり"},significantST:{no:"なし",yes:"あり"},significantSpO2:{no:"なし",yes:"あり"},
+ limiter:{cardiac:"心血管系",respiratory:"呼吸系",deconditioning:"deconditioning（廃用・体力低下）",
+ cardiacRespiratory:"心血管系・呼吸系",cardiacDeconditioning:"心血管系・deconditioning",respiratoryDeconditioning:"呼吸系・deconditioning",
+ mixed:"心血管系・呼吸系・deconditioning",none:"明らかな制限因子なし",hold:"判定保留"}
 };
 const valid=n=>Number.isFinite(n);
 const both=(a,b,fn)=>valid(a)&&valid(b)?fn(a,b):null;
@@ -58,6 +65,7 @@ function pahSlope(v){return v<36?"低リスク帯":v<=44?"中間リスク帯":"�
 function calculate(raw){
  const opt={};for(const [k,items] of Object.entries(OPTIONS))opt[k]=Object.hasOwn(items,raw[k])?raw[k]:"";
  opt.unit=opt.unit||"mlkg";opt.context=opt.context||"general";
+ opt.capacityJudgement=opt.capacityJudgement||"auto";opt.ventilationJudgement=opt.ventilationJudgement||"auto";
  const v={},errors={};
  for(const [k,s] of Object.entries(NUMBERS)){
   const max=s.vo2?({mlkg:120,mlmin:15000,lmin:15}[opt.unit]):undefined;
@@ -147,6 +155,50 @@ function calculate(raw){
  if(anyInput&&!valid(v.rer)&&valid(peak.relative))warnings.push("Peak RERが未入力です。負荷の程度は未評価。");
  return {values:v,options:opt,errors,refs,refPeak,refAT,refPeakSource,refATSource,peak,at,rc,results,evals,warnings};
 }
-const api={NUMBERS,OPTIONS,calculate,jcsRef,weber,vent,jcsSeverity,pahPeak,pahPercent,pahSlope,fmt};
+// A second, short chart-ready narrative. Numeric criteria are reference rules;
+// clinician selections override them. No automatic diagnosis of the mechanism.
+function narrativeReport(s){
+ const v=s.values,o=s.options,r=Object.fromEntries(s.results.map(x=>[x.key,x.value]));
+ const judgementKeys=["pulseJudgement","hrJudgement","bpJudgement","significantArrhythmia","significantST","significantSpO2","limiter"];
+ if(![v.peakVO2,v.atVO2,v.slope,v.hrAT,v.hrPeak,v.spoRest,v.spoPeak].some(valid)&&
+    o.capacityJudgement==="auto"&&o.ventilationJudgement==="auto"&&!judgementKeys.some(k=>o[k]))return "測定値または所見の判定を入力すると、文章形式のレポートが表示されます。";
+ const num=(x,d=1,unit="")=>valid(x)?fmt(x,d)+(unit?" "+unit:""):"未入力・算出不可";
+ const pct=valid(r.peakPct)?fmt(r.peakPct,1)+" %pred":"%pred未算出";
+ let capacity="",capacitySource="";
+ if(o.capacityJudgement==="auto"&&valid(r.peakPct)){
+  capacity=r.peakPct>=80?"正常範囲":r.peakPct>=60?"軽度低下":r.peakPct>=40?"中等度低下":"高度低下";
+  capacitySource="（JCS/JACR心不全基準を参考にした%pred区分）";
+ }else if(o.capacityJudgement!=="auto"&&o.capacityJudgement!=="hold"){
+  capacity=OPTIONS.capacityJudgement[o.capacityJudgement];capacitySource="（医師判定）";
+ }
+ let ventilation="",ventSource="";
+ if(o.ventilationJudgement==="auto"&&valid(v.slope)){
+  ventilation=v.slope<30?"正常範囲":"低下を示唆";
+  ventSource="（slope 30を目安とした参考評価）";
+ }else if(o.ventilationJudgement!=="auto"&&o.ventilationJudgement!=="hold"){
+  ventilation=OPTIONS.ventilationJudgement[o.ventilationJudgement];ventSource="（医師判定）";
+ }
+ const capLine="Peak VO₂："+num(s.peak.relative,1,"mL/kg/min")+"（"+pct+"）。運動耐容能は"+(capacity?capacity+capacitySource:"判定保留")+"。";
+ const effortNote=capacity&&o.capacityJudgement==="auto"&&(!valid(v.rer)||v.rer<1.1)?
+  "（"+(!valid(v.rer)?"Peak RER未入力":"Peak RER "+fmt(v.rer,2)+"（1.10未満）")+"：負荷の程度を要確認）":"";
+ const atLine=o.atStatus?"AT："+OPTIONS.atStatus[o.atStatus]+"。":
+  "AT："+num(s.at.relative,1,"mL/kg/min")+"（"+num(r.atMets,1,"METs")+"）、AT時 HR "+num(v.hrAT,0,"bpm")+"。";
+ const ventLine="VE/VCO₂ slope："+num(v.slope,1)+"。換気効率は"+(ventilation?ventilation+ventSource:"判定保留")+"。";
+ const responses=[["O₂ pulse",o.pulseJudgement],["心拍応答",o.hrJudgement],["血圧応答",o.bpJudgement]];
+ const responseLine=responses.every(([,k])=>k==="normal")?"O₂ pulseおよび心拍・血圧応答は正常（医師判定）。":
+  responses.map(([label,k])=>label+"は"+(k?OPTIONS.pulseJudgement[k]:"未評価")).join("、")+"。";
+ const findings=[["有意な不整脈",o.significantArrhythmia],["ST変化",o.significantST],["SpO₂低下",o.significantSpO2]];
+ const findingLine=findings.every(([,k])=>k==="no")?"運動中に有意な不整脈・ST変化・SpO₂低下なし。":
+  "運動中の"+findings.map(([label,k])=>label+(k?OPTIONS.significantArrhythmia[k]:"未評価")).join("、")+"。";
+ const capConclusion=capacity==="正常範囲"?"運動耐容能は正常範囲":capacity?"運動耐容能は低下":"運動耐容能の判定は保留";
+ let conclusion="以上より、"+capConclusion+(capacity==="正常範囲"?"である。":capacity?"している。":"。");
+ if(o.limiter&&o.limiter!=="hold"&&o.limiter!=="none"){
+  conclusion="以上より、"+(capacity==="正常範囲"?"運動耐容能は正常範囲だが、":capacity?"運動耐容能は低下しており、":"運動耐容能の判定は保留。")+"主な運動制限因子として"+OPTIONS.limiter[o.limiter]+"が示唆される（医師判定）。";
+ }else if(o.limiter==="none"){
+  conclusion+="主な運動制限因子は明らかでない（医師判定）。";
+ }else conclusion+="主な運動制限因子の判定は保留。";
+ return [capLine+(effortNote?" "+effortNote:""),atLine,ventLine,responseLine,findingLine,"",conclusion].join("\n");
+}
+const api={NUMBERS,OPTIONS,calculate,narrativeReport,jcsRef,weber,vent,jcsSeverity,pahPeak,pahPercent,pahSlope,fmt};
 if(typeof module==="object"&&module.exports)module.exports=api;else root.CPXCalculator=api;
 })(typeof globalThis!=="undefined"?globalThis:this);

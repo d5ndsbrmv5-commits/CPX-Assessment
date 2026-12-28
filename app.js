@@ -60,6 +60,7 @@
    }));
   }
   $("chart-text").textContent=report(s);
+  $("narrative-text").textContent=engine.narrativeReport(s);
  }
  function report(s){
   const v=s.values,o=s.options,R=Object.fromEntries(s.results.map(r=>[r.key,r]));
